@@ -1,0 +1,15 @@
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\bin\Debug\net10.0\ParkingSystem.exe
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\bin\Debug\net10.0\ParkingSystem.deps.json
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\bin\Debug\net10.0\ParkingSystem.runtimeconfig.json
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\bin\Debug\net10.0\ParkingSystem.dll
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\bin\Debug\net10.0\ParkingSystem.pdb
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\obj\Debug\net10.0\ParkingSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\obj\Debug\net10.0\ParkingSystem.AssemblyInfoInputs.cache
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\obj\Debug\net10.0\ParkingSystem.AssemblyInfo.cs
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\obj\Debug\net10.0\ParkingSystem.csproj.CoreCompileInputs.cache
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\obj\Debug\net10.0\ParkingSystem.sourcelink.json
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\obj\Debug\net10.0\ParkingSystem.dll
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\obj\Debug\net10.0\refint\ParkingSystem.dll
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\obj\Debug\net10.0\ParkingSystem.pdb
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\obj\Debug\net10.0\ParkingSystem.genruntimeconfig.cache
+C:\Users\pietro.mannu\Desktop\Programmazione_Concorrente_Mannu\src\ParkingSystem\obj\Debug\net10.0\ref\ParkingSystem.dll
