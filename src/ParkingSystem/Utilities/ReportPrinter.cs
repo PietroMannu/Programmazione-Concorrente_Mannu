@@ -24,4 +24,19 @@ public static class ReportPrinter
         }
         Console.WriteLine("================================");
     }
+
+    public static void PrintComparison(SimulationReport safe, SimulationReport @unsafe)
+    {
+        Console.WriteLine("\n=== CONFRONTO SAFE vs UNSAFE ===");
+        Console.WriteLine($"{"Metrica",-24} | {"SAFE",12} | {"UNSAFE",12}");
+        Console.WriteLine(new string('-', 56));
+        Console.WriteLine($"{"Capacità (N)",-24} | {safe.Capacity,12} | {@unsafe.Capacity,12}");
+        Console.WriteLine($"{"Serviti",-24} | {safe.Served,12} | {@unsafe.Served,12}");
+        Console.WriteLine($"{"Persi per timeout",-24} | {safe.TimedOut,12} | {@unsafe.TimedOut,12}");
+        Console.WriteLine($"{"Picco occupazione",-24} | {safe.PeakOccupied,12} | {@unsafe.PeakOccupied,12}");
+        Console.WriteLine($"{"Violazioni invarianti",-24} | {safe.InvariantViolations,12} | {@unsafe.InvariantViolations,12}");
+        Console.WriteLine($"{"Durata (s)",-24} | {safe.TotalDuration.TotalSeconds,12:F2} | {@unsafe.TotalDuration.TotalSeconds,12:F2}");
+        Console.WriteLine($"{"Throughput (auto/s)",-24} | {safe.ThroughputPerSecond,12:F2} | {@unsafe.ThroughputPerSecond,12:F2}");
+        Console.WriteLine("================================");
+    }
 }
