@@ -12,7 +12,7 @@ public static class SimulationRunner
         CancellationToken globalCt = default)
     {
         // Per ora usiamo solo la versione Unsafe; nella prossima Issue aggiungiamo Safe
-       IParkingLot lot = mode == SimulationMode.Safe
+        IParkingLot lot = mode == SimulationMode.Safe
             ? new SafeParkingLot(config.Capacity)
             : new UnsafeParkingLot(config.Capacity);
 
@@ -20,38 +20,39 @@ public static class SimulationRunner
             ? new SafeStatisticsCollector()
             : new UnsafeStatisticsCollector();
 
-        var intakeChannel = Channel.CreateUnbounded<Vehicle>();
+        var intake = new PriorityIntake();
         var exitChannel = Channel.CreateUnbounded<Vehicle>();
         var stayTasks = new List<Task>();
         var stayLock = new object();
-
         var stopwatch = Stopwatch.StartNew();
 
         // 1. Producer: genera i veicoli
         var generatorTask = Task.Run(async () =>
         {
             var rng = config.Seed.HasValue ? new Random(config.Seed.Value) : new Random();
+
             for (int i = 1; i <= config.TotalVehicles && !globalCt.IsCancellationRequested; i++)
             {
                 var cat = PickCategory(rng, config);
                 var stay = TimeSpan.FromMilliseconds(rng.Next(config.MinStayMs, config.MaxStayMs + 1));
                 var patience = TimeSpan.FromMilliseconds(config.MaxPatienceMs);
-
                 var vehicle = new Vehicle(i, cat, Stopwatch.GetTimestamp(), patience, stay);
-                await intakeChannel.Writer.WriteAsync(vehicle, globalCt);
+
+                intake.Enqueue(vehicle);
 
                 if (config.MeanArrivalMs > 0)
                 {
                     await Task.Delay(config.MeanArrivalMs, globalCt);
                 }
             }
-            intakeChannel.Writer.Complete();
+
+            intake.Complete();
         }, globalCt);
 
         // 2. Entrance workers (M ingressi concorrenti)
         var entranceTasks = Enumerable.Range(1, config.Entrances).Select(gateId => Task.Run(async () =>
         {
-            await foreach (var vehicle in intakeChannel.Reader.ReadAllAsync(globalCt))
+            while (await intake.DequeueAsync(globalCt) is { } vehicle)
             {
                 using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(globalCt, vehicle.PatienceToken);
                 bool entered = await lot.TryEnterAsync(vehicle, linkedCts.Token);
@@ -64,6 +65,7 @@ public static class SimulationRunner
                     }
 
                     double waitMs = Stopwatch.GetElapsedTime(vehicle.ArrivalTicks).TotalMilliseconds;
+
                     if (config.VerboseLogging)
                     {
                         Console.WriteLine($"[IN {gateId}] Auto #{vehicle.Id} ({vehicle.Category}) entrata. Occupati: {lot.Occupied}/{lot.Capacity}");
@@ -90,10 +92,12 @@ public static class SimulationRunner
                 else
                 {
                     stats.RecordTimeout(vehicle.Category);
+
                     if (config.VerboseLogging)
                     {
                         Console.WriteLine($"[TIMEOUT] Auto #{vehicle.Id} ({vehicle.Category}) andata via.");
                     }
+
                     vehicle.Dispose();
                 }
             }
@@ -112,6 +116,7 @@ public static class SimulationRunner
                 {
                     Console.WriteLine($"[OUT {exitId}] Auto #{vehicle.Id} uscita. Occupati: {lot.Occupied}/{lot.Capacity}");
                 }
+
                 vehicle.Dispose();
             }
         })).ToArray();
