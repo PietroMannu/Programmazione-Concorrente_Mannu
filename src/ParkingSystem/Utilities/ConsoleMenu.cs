@@ -35,7 +35,9 @@ public static class ConsoleMenu
             switch (choice)
             {
                 case "1":
-                    Console.WriteLine("\n[Stub] Simulazione non ancora implementata (verrà aggiunta nelle prossime issue).");
+                    Console.WriteLine("\nAvvio simulazione...");
+                    var report = Services.SimulationRunner.RunAsync(config, config.Mode).GetAwaiter().GetResult();
+                    ReportPrinter.Print(report);
                     Pause();
                     break;
 
