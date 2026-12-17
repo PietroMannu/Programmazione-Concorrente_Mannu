@@ -35,12 +35,22 @@ public static class ConsoleMenu
             switch (choice)
             {
                 case "1":
-                    Console.WriteLine("\nAvvio simulazione...");
-                    var report = Services.SimulationRunner.RunAsync(config, config.Mode).GetAwaiter().GetResult();
-                    ReportPrinter.Print(report);
+                    if (config.Mode == SimulationMode.Compare)
+                    {
+                        Console.WriteLine("\nAvvio confronto Safe vs Unsafe (stesso seed)...");
+                        var safeReport = Services.SimulationRunner.RunAsync(config, SimulationMode.Safe).GetAwaiter().GetResult();
+                        var unsafeReport = Services.SimulationRunner.RunAsync(config, SimulationMode.Unsafe).GetAwaiter().GetResult();
+                        ReportPrinter.PrintComparison(safeReport, unsafeReport);
+                    }
+                    else
+                    {
+                        Console.WriteLine($"\nAvvio simulazione ({config.Mode})...");
+                        var report = Services.SimulationRunner.RunAsync(config, config.Mode).GetAwaiter().GetResult();
+                        ReportPrinter.Print(report);
+                    }
                     Pause();
                     break;
-
+                    
                 case "2":
                     config = config with
                     {

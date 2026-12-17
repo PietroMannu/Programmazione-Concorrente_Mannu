@@ -12,8 +12,13 @@ public static class SimulationRunner
         CancellationToken globalCt = default)
     {
         // Per ora usiamo solo la versione Unsafe; nella prossima Issue aggiungiamo Safe
-        IParkingLot lot = new UnsafeParkingLot(config.Capacity);
-        IStatisticsCollector stats = new UnsafeStatisticsCollector();
+       IParkingLot lot = mode == SimulationMode.Safe
+            ? new SafeParkingLot(config.Capacity)
+            : new UnsafeParkingLot(config.Capacity);
+
+        IStatisticsCollector stats = mode == SimulationMode.Safe
+            ? new SafeStatisticsCollector()
+            : new UnsafeStatisticsCollector();
 
         var intakeChannel = Channel.CreateUnbounded<Vehicle>();
         var exitChannel = Channel.CreateUnbounded<Vehicle>();
